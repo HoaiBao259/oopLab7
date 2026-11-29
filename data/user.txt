@@ -9,3 +9,4 @@
 {"user_id":"u_0000000009","user_name":"olivia_martin","user_password":"^^cD1eF2gH3iJ4k$$","user_register_time":"05-04-2024_08:25:14","user_role":"customer","user_email":"olivia.martin@example.com","user_mobile":"0489012345"}
 {"user_id":"u_0000000010","user_name":"mark_anderson","user_password":"^^lM5nO6pQ7rS8t$$","user_register_time":"15-04-2024_17:10:36","user_role":"customer","user_email":"mark.anderson@example.com","user_mobile":"0490123456"}
 {"user_id":"u_0000000011","user_name":"manager","user_password":"^^uV9wX0yZ1aB2c$$","user_register_time":"01-01-2024_10:00:00","user_role":"admin"}
+{"user_id":"u_9970094823", "user_name":"admin_", "user_password":"^^I3a3CdQomOpix3nvO1$$", "user_register_time":"29-11-2026_19:51:34", "user_role":"admin"}
