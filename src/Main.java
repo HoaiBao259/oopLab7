@@ -1,6 +1,6 @@
+import interfaceli.IOInterface;
 import java.util.Locale;
 import java.util.NoSuchElementException;
-import interfaceli.IOInterface;
 import model.Admin;
 import model.Customer;
 import model.Product;
@@ -213,33 +213,39 @@ public class Main {
     }
 
     private void showProductsForAdmin() {
-        int page = 1;
+    int page = 1;
 
-        while (true) {
-            ProductListResult result = productOperation.getProductList(page);
-            io.showList(
-                    "Administrator",
-                    "Products",
-                    result.getProducts(),
-                    result.getCurrentPage(),
-                    result.getTotalPages());
+    while (true) {
+        ProductListResult result = productOperation.getProductList(page);
+        io.showList(
+                "Administrator",
+                "Products",
+                result.getProducts(),
+                result.getCurrentPage(),
+                result.getTotalPages());
 
-            String command =
-                    io.getUserInput("Type next, previous, or back:", 1)[0]
-                            .toLowerCase(Locale.ROOT);
+        String[] command = io.getUserInput(
+                "Type next, previous, d <productId> (delete product), i (import catalog), or back:",
+                2);
+        String action = command[0].toLowerCase(Locale.ROOT);
 
-            if (command.equals("back")) {
-                return;
-            } else if (command.equals("next")) {
-                page = result.getCurrentPage() + 1;
-            } else if (command.equals("previous")) {
-                page = Math.max(1, result.getCurrentPage() - 1);
-            } else {
-                io.printErrorMessage(
-                        "Product list", "Enter next, previous, or back.");
-            }
+        if (action.equals("back")) {
+            return;
+        } else if (action.equals("next")) {
+            page = result.getCurrentPage() + 1;
+        } else if (action.equals("previous")) {
+            page = Math.max(1, result.getCurrentPage() - 1);
+        } else if (action.equals("d")) {
+            deleteRecord("product", command[1]);
+        } else if (action.equals("i")) {
+            importCatalog();
+        } else {
+            io.printErrorMessage(
+                    "Product list",
+                    "Enter next, previous, d <productId>, i, or back.");
         }
     }
+}
 
     private void browseProducts(Customer customer, String initialKeyword) {
         String keyword = initialKeyword == null ? "" : initialKeyword.trim();
@@ -262,25 +268,27 @@ public class Main {
                     result.getTotalPages());
 
             String[] command = io.getUserInput(
-                    "Enter a row number to order, next, previous, search <word>, or back:",
+                    "Enter a row number to order, buy <productId>, next, previous, search <word>, or back:",
                     2);
 
             String action = command[0].toLowerCase(Locale.ROOT);
 
             if (action.equals("back")) {
-                return;
+                    return;
             } else if (action.equals("next")) {
-                page = result.getCurrentPage() + 1;
+                    page = result.getCurrentPage() + 1;
             } else if (action.equals("previous")) {
-                page = Math.max(1, result.getCurrentPage() - 1);
+                    page = Math.max(1, result.getCurrentPage() - 1);
             } else if (action.equals("search")) {
                 if (command[1].isBlank()) {
                     io.printErrorMessage(
-                            "Product search", "Enter a keyword after search.");
+                "Product search", "Enter a keyword after search.");
                 } else {
                     keyword = command[1];
                     page = 1;
-                }
+             }
+            } else if (action.equals("buy")) {
+                purchase(customer, command[1]);
             } else {
                 try {
                     int rowNumber = Integer.parseInt(action);
@@ -288,31 +296,22 @@ public class Main {
                     if (rowNumber < 1
                             || rowNumber > result.getProducts().size()) {
                         io.printErrorMessage(
-                                "Product order",
-                                "Enter a row number shown on the current page.");
+                    "Product order",
+                    "Enter a row number shown on the current page.");
                         continue;
-                    }
+                }
 
-                    Product selected =
-                            result.getProducts().get(rowNumber - 1);
-
-                    if (orderOperation.createAnOrder(
-                            customer.getUserId(), selected.getProId(), null)) {
-                        io.printMessage(
-                                "Order created for " + selected.getProName() + ".");
-                    } else {
-                        io.printErrorMessage(
-                                "Product order",
-                                "The order could not be created.");
-                    }
+                Product selected = result.getProducts().get(rowNumber - 1);
+                purchase(customer, selected.getProId());
                 } catch (NumberFormatException exception) {
                     io.printErrorMessage(
-                            "Product list",
-                            "Enter a row number, next, previous, search, or back.");
+                "Product list",
+                "Enter a row number, buy <productId>, next, previous, search, or back.");
                 }
-            }
+            }               
         }
     }
+    
 
     private void showCustomers() {
         int page = 1;
@@ -328,19 +327,22 @@ public class Main {
                     result.getCurrentPage(),
                     result.getTotalPages());
 
-            String command =
-                    io.getUserInput("Type next, previous, or back:", 1)[0]
-                            .toLowerCase(Locale.ROOT);
+            String[] command =
+        io.getUserInput("Type next, previous, d <customerId>, or back:", 2);
+    String action = command[0].toLowerCase(Locale.ROOT);
 
-            if (command.equals("back")) {
+            if (action.equals("back")) {
                 return;
-            } else if (command.equals("next")) {
+            } else if (action.equals("next")) {
                 page = result.getCurrentPage() + 1;
-            } else if (command.equals("previous")) {
+            } else if (action.equals("previous")) {
                 page = Math.max(1, result.getCurrentPage() - 1);
+            } else if (action.equals("d")) {
+                deleteRecord("customer", command[1]);
             } else {
                 io.printErrorMessage(
-                        "Customer list", "Enter next, previous, or back.");
+            "Customer list",
+            "Enter next, previous, d <customerId>, or back.");
             }
         }
     }
@@ -364,23 +366,59 @@ public class Main {
                     result.getCurrentPage(),
                     result.getTotalPages());
 
-            String command =
-                    io.getUserInput("Type next, previous, or back:", 1)[0]
-                            .toLowerCase(Locale.ROOT);
+            String prompt = customerId == null
+                ? "Type next, previous, d <orderId>, or back:"
+                : "Type next, previous, or back:";
+            String[] command = io.getUserInput(prompt, 2);
+            String action = command[0].toLowerCase(Locale.ROOT);
 
-            if (command.equals("back")) {
-                return;
-            } else if (command.equals("next")) {
-                page = result.getCurrentPage() + 1;
-            } else if (command.equals("previous")) {
-                page = Math.max(1, result.getCurrentPage() - 1);
+            if (action.equals("back")) {
+                    return;
+            } else if (action.equals("next")) {
+                    page = result.getCurrentPage() + 1;
+            } else if (action.equals("previous")) {
+                    page = Math.max(1, result.getCurrentPage() - 1);
+            } else if (action.equals("d") && customerId == null) {
+                    deleteRecord("order", command[1]);
             } else {
-                io.printErrorMessage(
-                        "Order list", "Enter next, previous, or back.");
+                    io.printErrorMessage(
+                     "Order list",
+                                 customerId == null
+                        ? "Enter next, previous, d <orderId>, or back."
+                        : "Enter next, previous, or back.");
             }
         }
     }
 
+
+    private void deleteRecord(String type, String id) {
+        if (id == null || id.isBlank()) {
+            io.printErrorMessage("Delete", "Enter d followed by the record ID.");
+            return;
+        }
+
+        boolean deleted = switch (type) {
+            case "product" -> productOperation.deleteProduct(id);
+            case "customer" -> customerOperation.deleteCustomer(id);
+            case "order" -> orderOperation.deleteOrder(id);
+            default -> false;
+        };
+
+        if (deleted) {
+            io.printMessage("Deleted " + type + " " + id + ".");
+        } else {
+            io.printErrorMessage("Delete", "No matching " + type + " was found.");
+        }
+    }
+
+    private void importCatalog() {
+        try {
+            productOperation.extractProductsFromFiles();
+            io.printMessage("Catalog import finished. Reopen the product list to view it.");
+        } catch (RuntimeException exception) {
+            io.printErrorMessage("Catalog import", messageOf(exception));
+        }
+    }
     private void generateTestData() {
         orderOperation.generateTestOrderData();
         io.printMessage(
@@ -441,4 +479,24 @@ public class Main {
                 ? exception.getClass().getSimpleName()
                 : exception.getMessage();
     }
+
+
+    private void purchase(Customer customer, String productId) {
+    if (productId == null || productId.isBlank()) {
+        io.printErrorMessage("Purchase", "Enter buy followed by a product ID.");
+        return;
+    }
+
+    Product product = productOperation.getProductById(productId);
+    if (product == null) {
+        io.printErrorMessage("Purchase", "No product with that ID was found.");
+        return;
+    }
+
+    if (orderOperation.createAnOrder(customer.getUserId(), productId, null)) {
+        io.printMessage("Order created for " + product.getProName() + ".");
+    } else {
+        io.printErrorMessage("Purchase", "The order could not be created.");
+    }
+}
 }

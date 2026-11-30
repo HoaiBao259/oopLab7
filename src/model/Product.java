@@ -12,7 +12,7 @@ public class Product {
     private int proLikesCount;
 
     /**
-     * Constructs a product.
+     * Constructs a default product.
      * @param proId the product's unique ID
      * @param proModel the model
      * @param proCategory the category

@@ -7,7 +7,6 @@
 {"pro_id":"p007","pro_model":"AirPodsMax","pro_category":"Headphones","pro_name":"Apple AirPods Max","pro_current_price":479.99,"pro_raw_price":549.99,"pro_discount":12.73,"pro_likes_count":98}
 {"pro_id":"p008","pro_model":"QC45","pro_category":"Headphones","pro_name":"Bose QuietComfort 45","pro_current_price":299.99,"pro_raw_price":349.99,"pro_discount":14.29,"pro_likes_count":143}
 {"pro_id":"p009","pro_model":"GalaxyWatch4","pro_category":"Smartwatch","pro_name":"Samsung Galaxy Watch 4 44mm","pro_current_price":229.99,"pro_raw_price":279.99,"pro_discount":17.86,"pro_likes_count":76}
-{"pro_id":"p010","pro_model":"AppleWatch7","pro_category":"Smartwatch","pro_name":"Apple Watch Series 7 45mm","pro_current_price":399.99,"pro_raw_price":429.99,"pro_discount":6.98,"pro_likes_count":187}
 {"pro_id":"p011","pro_model":"PS5","pro_category":"Console","pro_name":"PlayStation 5 Digital Edition","pro_current_price":399.99,"pro_raw_price":399.99,"pro_discount":0.0,"pro_likes_count":312}
 {"pro_id":"p012","pro_model":"XboxSeriesX","pro_category":"Console","pro_name":"Xbox Series X 1TB","pro_current_price":499.99,"pro_raw_price":499.99,"pro_discount":0.0,"pro_likes_count":274}
 {"pro_id":"p013","pro_model":"NintendoSwitch","pro_category":"Console","pro_name":"Nintendo Switch OLED Model","pro_current_price":349.99,"pro_raw_price":349.99,"pro_discount":0.0,"pro_likes_count":198}
